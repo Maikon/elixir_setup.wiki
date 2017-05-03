@@ -1,4 +1,7 @@
 ## Setup
+
+Grab a key from [here](https://gist.github.com/Maikon/5d5900915defd49cafcf35deef53ac9c)
+
 1. Add the credentials you are provided with to the `.aws_credentials` file:
 ```
 export AWS_ACCESS_KEY_ID=<your-access-key>
