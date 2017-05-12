@@ -68,20 +68,13 @@ ansible-playbook playbooks/build_release.yml \
 --ask-vault-pass
 ```
 ***
-9. Build the release on the vagrant development box:
-```
-ansible-playbook playbooks/build_release.yml \
---extra-vars "host=elixir-conf-eu-vagrant project_dir=pharos app=pharos_web" \
---ask-vault-pass
-```
-***
-10. Deploy the app to the EC2 instance
+9. Deploy the app to the EC2 instance
 ```
 ansible-playbook playbooks/deploy.yml \
 --extra-vars "host=elixir-conf-eu-aws app=pharos_web"
 ```
 ***
-11. Check it out! http://your-ec2-public-dns-:8080
+10. Check it out! http://your-ec2-public-dns-:8080
 ***
 ### Cleanup
 At the end, please make sure to remove the resources created with Terraform by running: 
