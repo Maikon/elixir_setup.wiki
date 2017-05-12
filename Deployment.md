@@ -61,17 +61,17 @@ ansible-playbook playbooks/prod.yml \
 mkdir releases
 ```
 ***
-8. Build the release on the vagrant development box:
+8. Build the release on the vagrant development box (password is `password`):
 ```
 ansible-playbook playbooks/build_release.yml \
---extra-vars "host=elixir-conf-eu-vagrant project_dir=pharos app=pharos_web" \
+--extra-vars "host=elixir-conf-eu-vagrant project_dir=pharos app=pharos" \
 --ask-vault-pass
 ```
 ***
 9. Deploy the app to the EC2 instance
 ```
 ansible-playbook playbooks/deploy.yml \
---extra-vars "host=elixir-conf-eu-aws app=pharos_web"
+--extra-vars "host=elixir-conf-eu-aws app=pharos"
 ```
 ***
 10. Check it out! http://your-ec2-public-dns-:8080
