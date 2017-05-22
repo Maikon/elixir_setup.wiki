@@ -80,7 +80,7 @@ release :pharos do
 end
 ```
 ***
-10. Build the release on the vagrant development box (password is `password`):
+10. From the host machine, build the release on the vagrant development box (password is `password`):
 ```
 ansible-playbook playbooks/build_release.yml \
 --extra-vars "host=elixir-conf-eu-vagrant project_dir=pharos app=pharos" \
