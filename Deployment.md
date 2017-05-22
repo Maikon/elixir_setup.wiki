@@ -61,20 +61,39 @@ ansible-playbook playbooks/prod.yml \
 mkdir releases
 ```
 ***
-8. Build the release on the vagrant development box (password is `password`):
+8. Create the distillery configuration for building a release:
+```
+# inside pharos top level directory
+mix release.init
+```
+***
+9. Edit the distillery configuration file (`rel/config.exs`):
+```
+release :pharos do
+  set version: "0.1.0"
+  set applications: [
+    :runtime_tools,
+    pharos_web: :permanent,
+    post_service: :permanent,
+    twitter: :permanent
+  ]
+end
+```
+***
+10. Build the release on the vagrant development box (password is `password`):
 ```
 ansible-playbook playbooks/build_release.yml \
 --extra-vars "host=elixir-conf-eu-vagrant project_dir=pharos app=pharos" \
 --ask-vault-pass
 ```
 ***
-9. Deploy the app to the EC2 instance
+11. Deploy the app to the EC2 instance
 ```
 ansible-playbook playbooks/deploy.yml \
 --extra-vars "host=elixir-conf-eu-aws app=pharos"
 ```
 ***
-10. Check it out! http://your-ec2-public-dns-:8080
+12. Check it out! http://your-ec2-public-dns-:8080
 ***
 ### Cleanup
 At the end, please make sure to remove the resources created with Terraform by running: 
