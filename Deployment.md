@@ -49,7 +49,7 @@ Expected output should be something like this:
 }
 ```
 ***
-6. Provision the EC2 instance using Ansible:
+6. Provision the EC2 instance using Ansible (password is `password`):
 ```
 ansible-playbook playbooks/prod.yml \
 --extra-vars "host=elixir-conf-eu-aws" \
