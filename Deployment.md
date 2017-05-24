@@ -1,6 +1,6 @@
 ## Setup
 
-Grab a key from [here](https://gist.github.com/Maikon/5d5900915defd49cafcf35deef53ac9c)
+Before proceeding with the next steps you need to generate a pair of keys to be used with Terraform as shown before. For more information and steps checkout the [AWS guides](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html).
 
 1. Add the credentials you are provided with to the `.aws_credentials` file:
 ```
