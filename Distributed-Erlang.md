@@ -43,7 +43,7 @@ epmd -daemon
 5. Update `pharos_web/config/dev.exs` to point to the remote node (the name you specified in `vm.args`):
 ```
 config :pharos_web, children_nodes: [
-  :"wiki@<your-host-name>"
+  :"wiki@<your-host-name>", Wikipedia.Search
 ]
 ```
 
